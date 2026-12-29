@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acces VIP FLL</title>
+<link rel="stylesheet" href="estil.css">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Acces VIP FLL">
+<meta name="theme-color" content="#8f0b4e">
+<link rel="apple-touch-icon" href="icona.png">
+</head>
+<body>
+<div id="inici" aria-hidden="true">
+ <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 900 900"><g fill="none" stroke="#5f0838" stroke-opacity=".38" stroke-width="20">
+  <path d="M-20 60 300-20M-20 120 300 40M-20 180 300 100M-20 240 300 160M-20 300 300 220"/>
+  <circle cx="450" cy="150" r="130"/><circle cx="450" cy="150" r="85"/><circle cx="450" cy="150" r="38"/>
+  <path d="M620 300V90l45 60 40-90 45 80 45-80 40 90 45-60v210M680 300V200M750 300V180M820 300V200"/>
+  <path d="M20 580V430h240v150M20 480h240M70 480v100M120 480v100M170 480v100M220 480v100"/>
+  <path d="M750 330c-70 70-70 170 0 250 70-80 70-180 0-250ZM640 430c0 90 40 140 110 150M860 430c0 90-40 140-110 150"/>
+  <circle cx="90" cy="690" r="42"/><circle cx="210" cy="690" r="42"/><circle cx="90" cy="820" r="42"/><circle cx="210" cy="820" r="42"/>
+  <path d="M330 640h240v240H330zM385 695h130v130H385z"/>
+  <path d="M640 880c60-40 90-120 90-230M730 760c20-70 70-110 140-110 0 70-50 120-140 110M720 820c50-40 100-40 150 0-50 50-100 50-150 0"/>
+ </g></svg>
+ <img alt="" src="logo.webp"><p>Acces VIP FLL</p>
+</div>
+<div id="app" inert>
+ <section id="lateral">
+  <div id="cap">
+   <div class="fila"><h1>Acces VIP FLL</h1></div>
+   <div id="cerca-caixa">
+    <input id="cerca" type="search" placeholder="Busca l'empresa" aria-label="Busca una empresa o un assistent" autocomplete="off" spellcheck="false">
+    <button id="neteja" aria-label="Esborra la cerca" hidden>×</button>
+   </div>
+   <div id="partit-fila"><button id="partit-boto"><b></b><span></span></button><button id="resum-boto" hidden>Resum<small></small></button></div>
+   <p id="sense-xarxa" role="status" hidden>Sense connexió. Segueix marcant: s'enviarà quan torni.</p>
+  </div>
+  <div id="contingut" aria-live="polite"></div>
+ </section>
+ <main id="mapa-caixa">
+  <div id="mapa-marc">
+   <svg id="mapa" role="img" aria-label="Mapa dels seients. Toca un seient per veure de qui és."></svg>
+   <div id="controls"><button id="tot" hidden>Tot el mapa</button><button id="menys" aria-label="Allunya">−</button><button id="mes" aria-label="Amplia">+</button></div>
+  </div>
+  <div id="mapa-peu" aria-live="polite">
+   <div id="llegenda">
+    <span><i style="background:var(--marca)"></i>Empresa buscada</span>
+    <span id="llegenda-vingut" hidden><i style="background:var(--vingut)"></i>Ha vingut</span>
+    <span><i style="background:var(--altres)"></i>Altres empreses</span>
+    <span><i style="border:1.5px solid var(--vora)"></i>Sense titular</span>
+    <span>Toca un seient per veure de qui és.</span>
+   </div>
+   <div id="fitxa" hidden><div><b id="fitxa-lloc"></b><span id="fitxa-qui"></span><button id="fitxa-empresa"></button></div><label class="tic" id="fitxa-tic"><input type="checkbox">Ha vingut</label><button id="fitxa-tanca" aria-label="Tanca">×</button></div>
+  </div>
+ </main>
+</div>
+
+<div id="avis-curt" role="status"></div>
+<section id="partits" aria-label="Tria el partit"></section>
+<input id="fitxer-inicial" type="file" accept=".xlsx,.csv,.txt,.tsv" hidden>
+<dialog id="reinicia-dlg" aria-labelledby="reinicia-titol">
+ <h2 id="reinicia-titol">Reinicia l'assistència</h2>
+ <div id="reinicia-cos"></div>
+</dialog>
+<dialog id="resum-dlg" aria-labelledby="resum-titol">
+ <h2 id="resum-titol"></h2><p id="resum-dia"></p>
+ <div id="resum-xifres"><p><b id="resum-si"></b> han vingut</p><p><b id="resum-no"></b> han faltat</p></div>
+ <div id="resum-pista"><div id="resum-barra"></div></div>
+ <div id="resum-llista"></div>
+ <div class="botons"><button id="resum-tanca" class="principal">Tanca</button><button id="resum-excel">Baixa l'Excel</button></div>
+</dialog>
+<dialog id="partit-dlg" aria-labelledby="form-titol">
+ <h2 id="form-titol">Afegeix un partit</h2>
+ <form id="partit-form">
+  <label>Rival<input name="rival" required maxlength="60" autocomplete="off"></label>
+  <label>Dia<input name="data" type="date" required></label>
+  <label>Hora<input name="hora" type="time"></label>
+  <label>Escut (imatge)<input name="escut" type="file" accept="image/*"></label>
+  <div class="botons"><button class="principal" id="form-desa">Afegeix</button><button type="button" id="form-cancela">Cancel·la</button><button type="button" id="form-esborra" hidden>Esborra el partit</button></div>
+ </form>
+</dialog>
+
+<dialog id="dades-dlg" aria-labelledby="dlg-titol">
+ <h2 id="dlg-titol">Empreses i seients</h2>
+ <p>Per posar-ho al dia, obre l'Excel d'abonaments tal com el baixes. L'app en treu la Fila 0 i la Principal VIP, i no guarda telèfons, correus ni NIF.</p>
+ <p>També ho pots canviar a mà aquí sota. Seients: «5 a 10» o «45A, 45B». Assistents és opcional: els noms separats per comes.</p>
+ <textarea id="text" aria-label="Dades de les empreses" spellcheck="false" wrap="off"></textarea>
+ <div class="botons">
+  <button id="obre-fitxer">Obre l'Excel o un CSV</button><input id="fitxer" type="file" accept=".xlsx,.csv,.txt,.tsv" hidden>
+  <button id="baixa-csv">Baixa el fitxer reduït</button>
+ </div>
+ <h3>Descripció de cada zona</h3>
+ <div id="zones"></div>
+ <p id="informe" class="avis" role="status" hidden></p>
+ <div class="botons">
+  <button id="desa" class="principal">Desa les dades</button>
+  <button id="originals">Recupera les empreses de l'app</button>
+  <button id="tanca">Tanca</button>
+ </div>
+ <p class="nota">Els canvis només valen en aquest dispositiu.</p>
+</dialog>
+
+<script src="arrenca.js"></script>
+</body>
+</html>

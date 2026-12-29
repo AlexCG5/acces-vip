@@ -1,0 +1,259 @@
+:root{--fons:#eceff1;--paper:#fff;--tinta:#1c2529;--suau:#55636a;--linia:#cfd6da;--vora:#8b999f;--altres:#8fb5ea;--marca:#8f0b4e;--vingut:#187a45;--marca-fosc:#740d44;--marca-clar:#fae0ec;--parquet:#ecd3ac}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:var(--fons);color:var(--tinta);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;transition:background-color .15s,transform .1s;cursor:pointer;min-height:44px;padding:8px 14px;border:1px solid var(--linia);border-radius:8px;background:var(--paper)}
+@media(hover:hover){button:hover{border-color:var(--suau)}}
+button:active{background:var(--marca-clar);transform:scale(.97)}
+button.principal{background:var(--marca);border-color:var(--marca);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #2374ab;outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr);height:100vh;height:100dvh}
+#lateral{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-right:1px solid var(--linia)}
+#cap{padding:18px;background:var(--marca);color:#fff}
+#cap button,#cap input{color:var(--tinta)}
+#cap :focus-visible{outline-color:#ffb000}
+#cap .fila{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h1{font-size:19px;margin:0}
+#cerca-caixa{position:relative}
+#cerca{width:100%;height:54px;padding:0 52px 0 14px;font-size:19px;border:0;border-radius:10px;background:var(--paper)}
+#cerca::-webkit-search-cancel-button{display:none}
+#neteja{position:absolute;right:5px;top:5px;width:44px;border:0;font-size:22px;padding:0;background:none}
+#contingut{overflow:auto;overscroll-behavior:contain;padding:6px 18px 18px;flex:1}
+#llista{list-style:none;margin:0;padding:0}
+#llista button{width:100%;border:0;border-bottom:1px solid var(--linia);border-radius:0;text-align:left;padding:11px 4px;background:none}
+@media(hover:hover){#llista button:hover{background:var(--fons)}}
+#llista li{content-visibility:auto;contain-intrinsic-size:auto 71px}
+#llista button:active{transform:none}
+#llista b{display:block;font-size:17px}
+#llista span{color:var(--suau);font-size:14px}
+h2{font-size:25px;line-height:1.2;margin:8px 0 2px;overflow-wrap:anywhere}
+.total{margin:0 0 14px;color:var(--suau)}
+.lloc{border-top:1px solid var(--linia);padding:14px 0}
+.lloc h3{margin:0;font-size:19px;color:var(--marca)}
+.lloc p{margin:4px 0}
+.lloc .on{font-size:18px;font-weight:600}
+.lloc .desc{color:var(--suau)}
+.lloc ul{margin:10px 0 0;padding:0;list-style:none}
+.lloc li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dotted var(--linia);overflow-wrap:anywhere}
+.lloc li span:last-child{white-space:nowrap;color:var(--suau)}
+.lloc li.trobat{background:var(--marca-clar);font-weight:600;padding-inline:6px}
+.avis{background:#fff3cf;color:#4d3b00;padding:9px 18px;font-size:14px}
+#mapa-caixa{display:flex;flex-direction:column;min-width:0;min-height:0}
+#mapa-marc{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;contain:strict}
+#mapa{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;user-select:none;-webkit-user-select:none}
+#mapa.movent{will-change:transform}
+#mapa.movent *{pointer-events:none}
+#controls{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+#controls button{min-width:48px;min-height:48px;font-weight:600;box-shadow:0 1px 4px rgba(28,37,41,.18)}
+#mes,#menys{font-size:24px;line-height:1;padding:0}
+#mapa-peu{background:var(--paper);border-top:1px solid var(--linia);min-height:76px;display:flex;align-items:center;padding:10px 18px}
+#llegenda{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--suau)}
+#llegenda i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#fitxa{display:grid;grid-template-columns:minmax(0,auto) auto 1fr;align-items:center;gap:6px 10px;width:100%}
+#fitxa div{display:contents}
+#fitxa b{grid-area:1/1/2/3}
+#fitxa-qui,#fitxa-empresa{grid-area:2/1}
+#fitxa .tic{grid-area:2/2}
+#fitxa-tanca{grid-area:1/3/3/4;justify-self:end}
+#fitxa b{display:block;font-size:20px;line-height:1.25}
+#fitxa span{display:block;overflow-wrap:anywhere;line-height:1.3}
+#fitxa button{flex:none}
+#fitxa-tanca{width:48px;border:0;font-size:24px;padding:0}
+.zona .fons{fill:#f8f9fa;stroke:var(--linia)}
+.zona text,.taula{font-size:var(--lletra,13px);font-weight:600;fill:var(--suau);text-anchor:middle}
+.zona.activa .fons{fill:var(--marca-clar);stroke:var(--marca);stroke-width:2.5}
+.zona.activa text.nom{fill:var(--marca);font-weight:700}
+.zona text.lletra{font-size:10px;dominant-baseline:central;display:none}
+.a-prop .zona text.lletra{display:inline}
+.s{fill:var(--paper);stroke:var(--vora);stroke-width:.9}
+.s.ocupat{fill:var(--altres);stroke:none}
+.s.meu{fill:var(--marca);stroke:none}
+.s.tocat{stroke:#ffb000;stroke-width:2.6}
+.zona text.num{font-size:7px;font-weight:700;dominant-baseline:central;pointer-events:none;display:none;fill:var(--tinta)}
+.zona text.num.llarg{font-size:5.6px}
+.s.meu+.num,.s.vingut+.num{fill:#fff!important}
+.nums .zona text.num{display:inline}
+.al-mapa{border:0;background:none;color:var(--marca);font-weight:600;padding:0 2px;text-decoration:underline;text-underline-offset:3px}
+.total.desada{color:#12613a;font-weight:600}
+.lloc header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.taula{fill:#fff!important}
+#partit-fila{width:100%;margin-top:10px;display:flex;gap:8px}
+#versio-nova{display:flex;align-items:center;gap:14px;padding:14px 16px!important;background:#fff3cf;color:#4d3b00}
+#versio-nova p{flex:1;margin:0}#versio-nova span{display:block;font-size:14px}
+#versio-nova button{flex:none;min-height:48px}
+.perill{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:600}
+#reinicia-dlg{max-width:520px}
+#reinicia-cos .partit{border:0;border-top:1px solid var(--linia);padding:0}
+#reinicia-cos .partit>.anar{padding-left:4px}
+.avis-partit{display:flex;align-items:center;gap:12px;margin:14px 0}
+.avis-partit b{display:block;font-size:18px}
+#sense-xarxa{width:100%;margin:8px 0 0;padding:8px 12px;border-radius:8px;background:#fff3cf;color:#4d3b00;font-size:14px}
+#xarxa{margin:22px 4px 0}
+#resum-boto{flex:none;font-weight:600;line-height:1.25}
+#resum-boto small{display:block;font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+#partit-boto{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 8px;text-align:left;border:0;background:var(--marca-fosc);color:#fff!important}
+#partit-boto b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#partit-boto b small{display:block;font-weight:400;font-size:13px}
+#partit-boto>span:last-child{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+.s.vingut{fill:var(--vingut)}
+.s.meu.vingut{stroke:var(--marca);stroke-width:1.8}
+.tic{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;touch-action:manipulation}
+.tic input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--suau);border-radius:7px;background:var(--paper) center/20px no-repeat;cursor:pointer;transition:background-color .12s}
+.tic input:checked{border-color:var(--vingut);background-color:var(--vingut);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+details{border-top:1px solid var(--linia);margin-top:8px}
+summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;margin:0 4px;border:solid var(--suau);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(45deg)}
+summary span{margin-left:auto;color:var(--suau);font-weight:400;white-space:nowrap}
+.fila-seients{margin-top:12px}
+.fila-seients .on{display:flex;justify-content:space-between;align-items:baseline}
+.fila-seients .on span{color:var(--suau);font-weight:400;font-size:16px}
+/* L'ajuda i «Desmarca els 5» es fan lloc l'una a l'altre, perquè els seients no es moguin sota el dit */
+.ajuda{display:flex;align-items:center;min-height:48px;margin:0 0 12px;color:var(--suau)}
+.ajuda p{margin:0}
+.ajuda button{min-height:48px;color:var(--marca);border-color:var(--marca);font-weight:600}
+.seients{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin:8px 0 12px}
+.seients.amb-nom{grid-template-columns:1fr}
+.seient{position:relative;cursor:pointer;touch-action:manipulation}
+.seient input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seient span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;padding:0 6px;border:2px solid var(--marca);border-radius:10px;background:var(--paper);color:var(--marca);font-size:20px;font-weight:700;transition:background-color .12s}
+.seient small{font-size:16px;font-weight:400}
+.seient input:checked+span{border-color:var(--vingut);background:var(--vingut);color:#fff}
+.seient input:checked+span::before{content:"✓"}
+.seient input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:2px}
+.seient:active span{transform:scale(.96)}
+.accions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.accions button{flex:1;min-height:52px}
+#tots{flex:2;font-weight:600}
+#tots:not(.ple){background:var(--vingut);border-color:var(--vingut);color:#fff}
+#tots:not(.ple)::before{content:"✓";margin-right:8px}
+#llista .desada{color:var(--vingut);font-weight:600}
+#fitxa .tic,#fitxa-empresa{align-self:stretch}
+#fitxa .tic{min-height:52px;padding:0 14px;border:2px solid var(--linia);border-radius:10px;font-weight:600}
+#fitxa .tic:has(:checked){border-color:var(--vingut);background:#e3f3e9}
+#fitxa-empresa{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 14px;border-color:var(--marca);border-radius:10px;background:var(--marca);color:#fff;font-weight:600;text-align:left;line-height:1.2;overflow-wrap:anywhere}
+#fitxa-empresa[hidden]{display:none}
+#fitxa-empresa::after{content:"›";flex:none;font-size:26px;line-height:1}
+#avis-curt{position:fixed;left:50%;bottom:22px;z-index:30;transform:translate(-50%,20px);width:max-content;max-width:calc(100vw - 28px);padding:12px 18px;border-radius:10px;background:var(--tinta);color:#fff;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#avis-curt button{margin-left:14px;border:0;background:none;color:#ffc94d;font-weight:700;pointer-events:auto}
+#avis-curt:not(.visible) button{display:none}
+#avis-curt.visible{opacity:1;transform:translate(-50%,0)}
+.escut{flex:none;width:var(--m,44px);height:var(--m,44px);display:grid;grid-template:100%/100%;place-items:center;border-radius:22%;background:#fff}
+.escut img{width:86%;height:86%;object-fit:contain}
+.escut.lletres{background:var(--marca-clar);color:var(--marca);font-weight:700;font-size:calc(var(--m,44px)*.36);text-decoration:none}
+#partits{position:fixed;inset:0;z-index:10;overflow:auto;overscroll-behavior:contain;background:var(--fons);transition:transform .38s cubic-bezier(.3,.7,.1,1),visibility 0s;will-change:transform}
+#partits.fora{transform:translateX(-100%);visibility:hidden;transition:transform .38s cubic-bezier(.3,.7,.1,1),visibility 0s .38s}
+#partits>div:not(#proper){max-width:760px;margin:0 auto;padding:0 16px 40px}
+#partits h2{font-size:18px;margin:26px 0 8px}
+#proper{background:linear-gradient(160deg,#a00c58,var(--marca) 45%,var(--marca-fosc));color:#fff}
+#proper>div{max-width:760px;margin:0 auto;padding:22px 16px 26px;text-align:center}
+#proper p{margin:0}
+.duel{display:flex;justify-content:center;align-items:center;gap:20px;margin:18px 0 14px;--m:clamp(92px,26vw,132px)}
+.duel>b{font-size:20px}
+.duel .escut.nostre{background:none}
+.duel .escut.nostre img{width:100%;height:100%}
+#proper h1{font-size:26px;line-height:1.2;margin:0 0 4px;overflow-wrap:anywhere}
+#proper button{color:var(--tinta)}
+#proper .botons{justify-content:center;margin:18px 0 0}
+#proper .entrar{min-width:200px;min-height:54px;font-size:19px;font-weight:700;border:0;color:var(--marca)}
+.partit{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--linia);background:var(--paper);padding:0 10px 0 0}
+.partit:first-of-type{border-top:0}
+.partit>button{flex:none;border-color:transparent;color:var(--marca);padding:8px 10px;font-weight:600}
+.partit>.anar{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 12px;text-align:left;color:var(--tinta);font-weight:400;min-height:68px;border-radius:0}
+.partit>.anar:active{transform:none}
+.partit b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.partit small{color:var(--suau);font-size:14px}
+.grup{border:1px solid var(--linia);border-radius:12px;overflow:hidden}
+@media(min-width:900px){#partits>div:not(#proper){max-width:1120px}.grup{display:grid;grid-template-columns:1fr 1fr;column-gap:1px;background:var(--linia)}}
+@media(min-width:900px){.grup>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:1280px){#app{grid-template-columns:430px minmax(0,1fr)}}
+#partits details{border:0;margin-top:22px}
+@media(max-width:480px){.partit{flex-wrap:wrap}.partit>.anar{flex:1 1 60%}}
+#partit-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+#partit-form label{font-size:14px;font-weight:600}
+#partit-form input{display:block;width:100%;min-height:46px;margin-top:3px;padding:6px 10px;border:1px solid var(--suau);border-radius:8px;background:var(--paper)}
+#partit-form .botons{grid-column:1/-1;margin:0}
+.entra{animation:entra .22s cubic-bezier(.2,.7,.3,1)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.nota{color:var(--suau);font-size:14px}
+.falta{margin-top:20px;padding:16px;border-radius:12px;background:#fff3cf;color:#4d3b00}
+.falta b{font-size:18px}.falta p{margin:4px 0 12px}
+/* Pantalla d'inici */
+#inici{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(160deg,#a00c58,var(--marca) 45%,var(--marca-fosc));color:#fff;overflow:hidden;will-change:transform;animation:obre .55s cubic-bezier(.7,0,.2,1) 1.25s forwards}
+#inici svg{position:absolute;inset:0;width:100%;height:100%}
+#inici img{position:relative;width:min(58vw,46vh,340px);animation:logo .6s cubic-bezier(.2,.9,.3,1.15) both}
+#inici p{position:relative;margin:0;font-size:21px;font-weight:600;animation:entra .45s ease-out .2s both}
+#inici.surt{animation:surt .45s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes surt{to{transform:translateY(-101%);visibility:hidden}}
+@keyframes logo{from{opacity:0;transform:scale(.82)}}
+@keyframes obre{to{transform:translateY(-101%);visibility:hidden}}
+@keyframes esvaeix{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#inici img,#inici p,.entra{animation:none}#inici{animation:esvaeix .2s linear .8s forwards}}
+dialog{width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:12px;padding:22px;color:var(--tinta)}
+dialog::backdrop{background:rgba(20,28,32,.55)}
+dialog h2{margin-top:0;font-size:22px}
+dialog h3{margin:20px 0 4px;font-size:17px}
+dialog p{margin:6px 0}
+#resum-dlg{padding-bottom:0}
+#resum-dia{color:var(--suau)}
+#resum-xifres{display:flex;gap:28px;margin-top:14px}
+#resum-xifres b{display:block;font-size:44px;line-height:1.05}
+#resum-si{color:var(--vingut)}#resum-no{color:var(--marca)}
+#resum-pista{height:10px;margin:10px 0 18px;border-radius:5px;overflow:hidden;background:var(--marca)}
+#resum-barra{height:100%;background:var(--vingut)}
+#resum-llista ul{list-style:none;margin:0;padding:0 0 6px}
+#resum-llista li{padding:10px 4px;border-top:1px solid var(--linia)}
+#resum-llista li div{display:flex;gap:12px}
+#resum-llista li b{flex:1;min-width:0;overflow-wrap:anywhere}
+#resum-llista li span,#resum-llista li p{color:var(--suau)}
+#resum-llista li p{margin:2px 0 0;font-size:15px}
+#resum-dlg .botons{position:sticky;bottom:0;margin:0 -22px;padding:12px 22px;border-top:1px solid var(--linia);background:var(--paper)}
+#resum-dlg .botons button{flex:1;min-height:50px}
+textarea{width:100%;border:1px solid var(--suau);border-radius:8px;padding:10px}
+#text{height:230px;font:13px/1.5 Consolas,Menlo,monospace;white-space:pre;overflow:auto}
+.botons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#informe{white-space:pre-line;font-size:14px}
+#zones label{display:block;margin:10px 0;font-weight:600;font-size:14px}
+#zones textarea{font-weight:400;height:62px;margin-top:3px}
+/* Telèfon, i tauleta en vertical: mapa a dalt i fitxa a sota */
+@media (max-width:640px),(max-width:900px) and (min-height:500px){
+ #app{display:flex;flex-direction:column}
+ #lateral{display:contents}
+ #cap{order:0;padding:10px 12px;display:flex;gap:8px;align-items:center}
+ #cap .fila{margin:0}
+ #cap{flex-wrap:wrap}
+ #partit-fila{order:3;margin:0}
+ #sense-xarxa{order:4;margin:0}
+ #cap h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #cerca-caixa{flex:1}
+ #mapa-caixa{order:1;flex:none;height:45dvh}
+ #contingut{order:2;background:var(--paper);border-top:1px solid var(--linia);padding:4px 14px 24px;min-height:0}
+ #mapa-peu{padding:8px 14px;min-height:72px}
+ #llegenda{gap:2px 14px;font-size:13px}
+ #fitxa{grid-template-columns:1fr auto;gap:0 8px}
+ #fitxa b{font-size:18px;align-self:center;grid-area:1/1/2/3;padding-right:44px}
+ #fitxa-tanca{grid-area:1/2;justify-self:end;margin-right:-8px}
+ #mapa-peu{min-height:110px}
+ /* Mentre s'escriu, el teclat tapa mitja pantalla: el mapa deixa lloc als resultats */
+ .escrivint #mapa-caixa{display:none}
+ .escrivint #contingut{padding-bottom:50vh}
+}
+.peu{margin-top:28px}
+.discret{border-color:transparent;background:none;color:var(--suau);text-decoration:underline;text-underline-offset:3px}
+/* Telèfon amb una empresa oberta: sense llegenda, perquè els seients quedin a mà */
+@media (max-width:640px){
+ .oberta #mapa-caixa{height:auto}
+ .oberta #mapa-marc{flex:none;height:calc(45dvh - 110px);min-height:190px}
+ .oberta #mapa-peu:has(#fitxa[hidden]){display:none}
+}
+#porta{position:fixed;z-index:100;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:var(--marca);color:#fff;text-align:center}
+#porta img{width:120px}
+#porta h1,#porta p{margin:0;max-width:340px}
+#porta input,#porta button{width:100%;max-width:340px;min-height:52px;font-size:17px}
+#porta button{background:#fff;color:var(--marca)}
+#consell{max-width:440px}
+#consell ol{padding-left:22px;line-height:1.5}
+#consell li{margin:8px 0}
